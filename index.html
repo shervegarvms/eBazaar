@@ -1,80 +1,120 @@
-<!doctype html>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9151099733289355"
+     crossorigin="anonymous"></script>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>EBAAZAAR | AI Product Recommendations</title>
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StoryMotion AI — Video Studio</title>
+<style>
+:root{--bg:#0b1020;--panel:#141c31;--panel2:#1b2741;--text:#edf2ff;--muted:#9eacc8;--accent:#8b7cff;--line:#2b3856}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(130deg,#0b1020,#101a30);color:var(--text);font:15px system-ui,Arial}
+header{padding:24px max(20px,calc((100% - 1180px)/2));border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:15px}
+.logo{font-size:22px;font-weight:800}.logo span{color:#a99dff}.tag{color:var(--muted);font-size:13px}
+main{max-width:1180px;margin:25px auto;padding:0 18px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 10px 30px #0002}
+h2{font-size:17px;margin:0 0 15px}label{display:block;color:#c8d2e9;font-size:13px;margin:13px 0 6px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:#0e172a;color:var(--text);font:inherit}
+textarea{min-height:105px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{border:0;border-radius:9px;padding:11px 15px;background:var(--accent);color:white;font-weight:700;cursor:pointer}
+button.secondary{background:#263653}button:disabled{opacity:.5;cursor:wait}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.small{font-size:12px;color:var(--muted);line-height:1.5}.status{padding:11px;background:#0d1729;border-radius:9px;margin-top:12px;color:#c8d2e9;min-height:42px;white-space:pre-wrap}
+video{width:100%;max-height:330px;background:#05080f;border-radius:10px;margin-top:12px}
+.clip{display:flex;gap:10px;align-items:center;background:#0e172a;padding:10px;border-radius:9px;margin:8px 0}
+.clip button{padding:6px 9px}.clip span{flex:1;overflow:hidden;text-overflow:ellipsis}
+#clipList{max-height:220px;overflow:auto}.wide{grid-column:1/-1}.hidden{display:none}
+.drop{border:1px dashed #536587;border-radius:10px;padding:15px;text-align:center;color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
+@media(max-width:800px){main{grid-template-columns:1fr}.wide{grid-column:auto}header{align-items:flex-start;flex-direction:column}.row{grid-template-columns:1fr 1fr}}
+</style>
 </head>
 <body>
-<header class="topbar">
-  <a class="brand" href="index.html"><span class="brand-mark">E</span> EBAAZAAR</a>
-  <nav><a class="active" href="#home">Home</a><a href="#catalogue">Products</a><a href="#recommend">AI Recommendations</a><a href="#admin">Admin</a></nav>
-  <div class="top-actions"><span class="secure-label">AI-powered shopping</span><button class="cart-btn" id="cartButton">Cart <b id="cartCount">0</b></button></div>
-</header>
-
-<main id="home">
-  <section class="hero">
-    <div class="hero-copy">
-      <p class="eyebrow">DISCOVER SMARTER SHOPPING</p>
-      <h1>Find what fits<br><em>your world.</em></h1>
-      <p>Tell EBAAZAAR what you need. Our OpenRouter-powered AI assistant finds relevant products from our store catalogue.</p>
-      <a class="primary-btn" href="#recommend">Get my recommendations <span>→</span></a>
-      <div class="hero-note">Recommendations are grounded in the products listed in this demo store.</div>
-    </div>
-    <div class="hero-art" aria-label="Shopping categories illustration">
-      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-      <div class="floating-card card-laptop"><span>💻</span><small>Electronics</small></div>
-      <div class="floating-card card-home"><span>🪴</span><small>Home & Living</small></div>
-      <div class="floating-card card-fashion"><span>👟</span><small>Fashion</small></div>
-      <div class="hero-center"><span>✦</span><strong>AI</strong><small>SHOPPING<br>ASSISTANT</small></div>
-    </div>
-  </section>
-
-  <section class="trust-strip">
-    <div><strong>01</strong><span>Describe what you need</span></div><div><strong>02</strong><span>AI checks the catalogue</span></div><div><strong>03</strong><span>Compare relevant options</span></div>
-  </section>
-
-  <section id="catalogue" class="section">
-    <div class="section-heading"><div><p class="eyebrow">THE STORE</p><h2>Explore products</h2></div><input id="searchInput" class="search-box" placeholder="Search products or categories…" aria-label="Search products"></div>
-    <div class="category-row" id="categoryFilters">
-      <button class="chip selected" data-category="All">All products</button><button class="chip" data-category="Electronics">Electronics</button><button class="chip" data-category="Fashion">Fashion</button><button class="chip" data-category="Home">Home & Living</button><button class="chip" data-category="Books">Books</button><button class="chip" data-category="Fitness">Fitness</button>
-    </div>
-    <div class="product-grid" id="productGrid"></div>
-  </section>
-
-  <section id="recommend" class="recommend-section">
-    <div class="recommend-intro"><p class="eyebrow">YOUR PERSONAL SHOPPER</p><h2>What are you<br>looking for today?</h2><p>Share your budget, interests and requirements. The AI will recommend matching products from the EBAAZAAR catalogue.</p>
-      <div class="ai-badge"><span class="pulse"></span> OpenRouter AI connection</div>
-    </div>
-    <div class="recommend-panel">
-      <form id="recommendForm">
-        <label for="need">Describe what you need</label>
-        <textarea id="need" rows="3" placeholder="Example: I need a laptop for engineering research, coding and MATLAB under ₹60,000." required></textarea>
-        <div class="form-row">
-          <div><label for="budget">Maximum budget (₹)</label><input id="budget" type="number" min="0" placeholder="e.g. 60000"></div>
-          <div><label for="interest">Preferred category</label><select id="interest"><option value="Any">Any category</option><option>Electronics</option><option>Fashion</option><option>Home</option><option>Books</option><option>Fitness</option></select></div>
-        </div>
-        <label for="priority">What matters most?</label>
-        <select id="priority"><option>Best overall fit</option><option>Lowest price</option><option>Best value for money</option><option>Premium features</option><option>Beginner friendly</option></select>
-        <button class="primary-btn full-btn" id="recommendSubmit" type="submit">✨ Find my products</button>
-        <p class="fine-print">Demo note: recommendations are generated from the sample catalogue. Confirm product details and availability before purchase.</p>
-      </form>
-      <div id="recommendResults" class="results" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <section id="admin" class="section admin-section">
-    <div class="section-heading"><div><p class="eyebrow">STORE MANAGEMENT</p><h2>Demo admin tools</h2><p class="muted">Add a product to this browser's local demo catalogue. For a production store, connect a shared database and authenticated admin access.</p></div></div>
-    <form id="addProductForm" class="admin-form">
-      <input id="newName" placeholder="Product name" required><input id="newCategory" placeholder="Category (e.g. Electronics)" required>
-      <input id="newPrice" type="number" min="1" placeholder="Price in ₹" required><input id="newDescription" placeholder="Short product description" required>
-      <button class="dark-btn" type="submit">Add product</button>
-    </form>
-    <p id="adminMessage" class="muted" role="status"></p>
-  </section>
+<header><div><div class="logo">✦ StoryMotion <span>AI</span></div><div class="tag">AI video generation · editing · export studio</div></div><div class="tag">Powered by OpenRouter Video API</div></header>
+<main>
+<section class="card">
+<h2>1. Create an AI video</h2>
+<label>Video model</label><select id="model"><option value="">Loading available models…</option></select>
+<div class="row">
+<div><label>Aspect ratio</label><select id="ratio"><option>16:9</option><option>9:16</option><option>1:1</option></select></div>
+<div><label>Resolution</label><select id="resolution"><option>720p</option><option>1080p</option><option>480p</option></select></div>
+</div>
+<div class="row">
+<div><label>Duration (seconds)</label><input id="duration" type="number" min="2" max="15" value="5"></div>
+<div><label>Generate audio</label><select id="audio"><option value="false">No</option><option value="true">Yes (if supported)</option></select></div>
+</div>
+<label>Describe your video</label><textarea id="prompt" placeholder="A cinematic aerial shot of a tropical beach at sunrise, gentle waves, realistic lighting..."></textarea>
+<label>Reference image (optional — image to video)</label><input id="image" type="file" accept="image/*">
+<div class="small">Image is sent as a first-frame reference. Support depends on the selected model.</div>
+<div class="actions"><button id="generate">Generate video</button><button class="secondary" id="refresh">Refresh models</button></div>
+<div class="status" id="genStatus">Choose a model and describe your video.</div>
+</section>
+<section class="card">
+<h2>2. Preview and downloads</h2>
+<div class="small">Completed generated clips appear here. Add them to the editing timeline below.</div>
+<video id="preview" controls playsinline></video>
+<div class="actions"><a id="download" class="hidden" download="storymotion-video.mp4"><button>Download current MP4</button></a><button class="secondary" id="addClip" disabled>Add to timeline</button></div>
+<div class="status" id="previewStatus">No generated video yet.</div>
+</section>
+<section class="card">
+<h2>3. Video editor — timeline</h2>
+<label>Add existing video clips</label><input type="file" id="localVideos" accept="video/*" multiple>
+<div id="clipList"><div class="small">Your generated and uploaded clips will appear here.</div></div>
+<div class="actions"><button class="secondary" id="up">Move selected up</button><button class="secondary" id="down">Move selected down</button><button class="secondary" id="remove">Remove selected</button></div>
+<label>Background music / narration (optional)</label><input type="file" id="music" accept="audio/*">
+<label>Export format</label><select id="exportMode"><option value="concat">Combine clips in timeline order</option><option value="single">Export selected clip only</option></select>
+<div class="actions"><button id="export">Export edited MP4</button></div>
+<div class="status" id="editStatus">Editor uses FFmpeg.wasm in your browser. First export may take a little time to load.</div>
+</section>
+<section class="card">
+<h2>4. Story and social formats</h2>
+<label>Video format</label><select id="format"><option value="16:9">YouTube — 16:9</option><option value="9:16">Shorts / Reels — 9:16</option><option value="1:1">Square social video — 1:1</option></select>
+<label>Scene / narration script</label><textarea id="script" placeholder="Scene 1: Establishing shot...\nNarration: ..."></textarea>
+<div class="actions"><button class="secondary" id="useScript">Use script as prompt</button><button class="secondary" id="applyFormat">Apply format</button></div>
+<p class="small">For multi-scene stories, generate each scene separately and add the resulting clips to the timeline. Model duration, resolution and aspect-ratio limits vary.</p>
+</section>
+<section class="card wide">
+<h2>5. Notes</h2>
+<p class="small">Video generation is a paid API operation and may consume OpenRouter credits. Check model pricing before generating. The app discovers available models from OpenRouter and submits jobs asynchronously. Editing runs locally in your browser; large files need sufficient device memory. Only use media you own or have permission to edit.</p>
+</section>
 </main>
-
-<footer><a class="brand footer-brand" href="#">EBAAZAAR</a><span>AI-assisted discovery · Demo storefront</span><span>© 2026 EBAAZAAR</span></footer>
-<div id="toast" class="toast" role="status"></div>
-<script src="js/app.js"></script>
+<footer>StoryMotion AI · HTML + JavaScript + Netlify Functions · Keep your API key in Netlify environment variables.</footer>
+<script type="module">
+const $=id=>document.getElementById(id);
+let models=[],currentUrl=null,currentBlob=null,clips=[],selected=0;
+const say=(id,msg)=>$(id).textContent=msg;
+async function api(action,data={}){const r=await fetch('/.netlify/functions/openrouter',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...data})});let j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||`Request failed (${r.status})`);return j}
+async function loadModels(){say('genStatus','Loading video models…');try{let j=await api('models');models=j.data||[];let s=$('model');s.innerHTML='';models.forEach(m=>{let o=document.createElement('option');o.value=m.id;o.textContent=`${m.name||m.id} — ${m.id}`;s.append(o)});if(!models.length)s.innerHTML='<option>No video models returned</option>';updateLimits();say('genStatus',`${models.length} video models loaded. Pricing and supported settings vary.`)}catch(e){say('genStatus',e.message)}}
+function updateLimits(){let m=models.find(x=>x.id===$('model').value);if(!m)return;let ds=m.supported_durations||[];if(ds.length){$('duration').value=ds[0];$('duration').min=Math.min(...ds);$('duration').max=Math.max(...ds)}}
+$('model').addEventListener('change',updateLimits);$('refresh').onclick=loadModels;
+function fileData(file){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
+$('generate').onclick=async()=>{let b=$('generate');b.disabled=true;try{let model=$('model').value,prompt=$('prompt').value.trim();if(!model||!prompt)throw Error('Select a model and enter a prompt.');let m=models.find(x=>x.id===model);let duration=Number($('duration').value),ratio=$('ratio').value,resolution=$('resolution').value;
+if(m?.supported_durations?.length&&!m.supported_durations.includes(duration))throw Error(`This model supports durations: ${m.supported_durations.join(', ')} seconds.`);
+if(m?.supported_aspect_ratios?.length&&!m.supported_aspect_ratios.includes(ratio))throw Error(`This model supports aspect ratios: ${m.supported_aspect_ratios.join(', ')}.`);
+if(m?.supported_resolutions?.length&&!m.supported_resolutions.includes(resolution))throw Error(`This model supports resolutions: ${m.supported_resolutions.join(', ')}.`);
+let body={model,prompt,duration,aspect_ratio:ratio,resolution,generate_audio:$('audio').value==='true'};
+let img=$('image').files[0];if(img)body.frame_images=[{frame_type:'first_frame',image_url:{url:await fileData(img)}}];
+say('genStatus','Submitting generation job…');let job=await api('submit',{payload:body});say('genStatus',`Job ${job.id} submitted. Status: ${job.status||'pending'}\nChecking progress…`);
+let status;for(let i=0;i<90;i++){await new Promise(r=>setTimeout(r,10000));status=await api('status',{jobId:job.id});say('genStatus',`Job ${job.id}\nStatus: ${status.status||'processing'}\n${i+1} status checks completed.`);if(status.status==='completed')break;if(['failed','cancelled','expired'].includes(status.status))throw Error(status.error||`Generation ${status.status}`)}
+if(status?.status!=='completed')throw Error('Generation is taking longer than expected. Try checking the job again later.');
+let url=status.unsigned_urls?.[0];if(!url)throw Error('Job completed but no downloadable video URL was returned.');
+let res=await fetch(url);if(!res.ok)throw Error('Could not retrieve generated video.');currentBlob=await res.blob();if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl=URL.createObjectURL(currentBlob);$('preview').src=currentUrl;$('download').href=currentUrl;$('download').classList.remove('hidden');$('addClip').disabled=false;say('previewStatus','Video generated successfully. Add it to the timeline or download the MP4.');say('genStatus','Generation completed.')}
+catch(e){say('genStatus','Error: '+e.message)}finally{b.disabled=false}};
+function renderClips(){let box=$('clipList');box.innerHTML='';clips.forEach((c,i)=>{let d=document.createElement('div');d.className='clip';let inp=document.createElement('input');inp.type='radio';inp.name='selclip';inp.checked=i===selected;inp.style.width='auto';inp.onchange=()=>selected=i;let sp=document.createElement('span');sp.textContent=`${i+1}. ${c.name}`;let bt=document.createElement('button');bt.className='secondary';bt.textContent='Preview';bt.onclick=()=>{$('preview').src=c.url;currentBlob=c.blob;currentUrl=c.url;$('download').href=c.url;$('download').classList.remove('hidden')};d.append(inp,sp,bt);box.append(d)})}
+function addFile(file){clips.push({name:file.name,blob:file,url:URL.createObjectURL(file)});selected=clips.length-1;renderClips()}
+$('addClip').onclick=()=>{if(currentBlob){clips.push({name:'AI generated clip '+(clips.length+1),blob:currentBlob,url:currentUrl});selected=clips.length-1;renderClips();say('editStatus','Generated clip added to timeline.')}};
+$('localVideos').onchange=e=>[...e.target.files].forEach(addFile);
+$('up').onclick=()=>{if(selected>0){[clips[selected-1],clips[selected]]=[clips[selected],clips[selected-1]];selected--;renderClips()}};
+$('down').onclick=()=>{if(selected<clips.length-1){[clips[selected+1],clips[selected]]=[clips[selected],clips[selected+1]];selected++;renderClips()}};
+$('remove').onclick=()=>{if(clips.length){URL.revokeObjectURL(clips[selected].url);clips.splice(selected,1);selected=Math.max(0,selected-1);renderClips()}};
+$('useScript').onclick=()=>{$('prompt').value=$('script').value};
+$('applyFormat').onclick=()=>{$('ratio').value=$('format').value};
+let ffmpeg=null;
+async function getFF(){if(ffmpeg)return ffmpeg;say('editStatus','Loading FFmpeg.wasm…');const {FFmpeg}=await import('https://esm.sh/@ffmpeg/ffmpeg@0.12.10');const {toBlobURL}=await import('https://esm.sh/@ffmpeg/util@0.12.1');ffmpeg=new FFmpeg();ffmpeg.on('log',({message})=>say('editStatus',message.slice(-240)));await ffmpeg.load({coreURL:await toBlobURL('https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd/ffmpeg-core.js','text/javascript'),wasmURL:await toBlobURL('https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd/ffmpeg-core.wasm','application/wasm')});return ffmpeg}
+$('export').onclick=async()=>{let btn=$('export');btn.disabled=true;try{if(!clips.length)throw Error('Add at least one video clip.');let f=await getFF();let chosen=$('exportMode').value==='single'?[clips[selected]]:clips;for(let i=0;i<chosen.length;i++)await f.writeFile(`clip${i}.mp4`,new Uint8Array(await chosen[i].blob.arrayBuffer()));let music=$('music').files[0];let args=[];chosen.forEach((c,i)=>args.push('-i',`clip${i}.mp4`));if(music){await f.writeFile('music.audio',new Uint8Array(await music.arrayBuffer()));args.push('-i','music.audio')}
+if(chosen.length===1){args.push('-map','0:v:0','-map','0:a?', '-c:v','libx264','-preset','ultrafast','-c:a','aac','-shortest','edited.mp4')}
+else{let filter=chosen.map((c,i)=>`[${i}:v:0][${i}:a:0]`).join('')+'concat=n='+chosen.length+':v=1:a=1[v][a]';args.push('-filter_complex',filter,'-map','[v]','-map','[a]','-c:v','libx264','-preset','ultrafast','-c:a','aac','edited.mp4')}
+if(music){args=args.filter((v,i)=>v!=='-shortest');args.push('-map',`${chosen.length}:a:0`,'-c:a','aac','-shortest','-map','0:v:0')}
+await f.exec(args);let out=await f.readFile('edited.mp4');let blob=new Blob([out.buffer],{type:'video/mp4'}),url=URL.createObjectURL(blob);$('preview').src=url;$('download').href=url;$('download').classList.remove('hidden');$('download').download='storymotion-edited.mp4';say('editStatus','Export complete. Use Download current MP4 to save the edited file.')}
+catch(e){say('editStatus','Export error: '+e.message+'. Some source clips may have incompatible codecs or audio tracks.')}finally{btn.disabled=false}};
+loadModels();
+</script>
 </body></html>
